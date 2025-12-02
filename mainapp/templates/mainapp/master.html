@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+{% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مجموعه سرامیک مظلومی - عرضه‌کننده کاشی و سرامیک لوکس با بیش از دو دهه تجربه.">
+    <link rel="icon" href="{% static 'mainapp/images/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>سرامیک مظلومی</title>
+    <link rel="stylesheet" href="{% static 'mainapp/css/style.css' %}?v={{ time }}">
+
+        {% block headlink %}
+        {% endblock %}
+
+</head>
+<body>
+
+  <!--  ////////////////////////////header/////////////////////  -->
+<header>
+    <div class="top-bar">
+        <div class="logo">
+            <img src="{% static 'mainapp/images/logo.png' %}" alt="سرامیک مظلومی">
+        </div>
+        <input type="text" class="search-bar" placeholder="جستجو...">
+    </div>
+
+    <nav class="menu-bar">
+        <a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">صفحه اصلی</a>
+
+        <div class="submenu">
+            <a href="#">محصولات</a>
+            <div class="submenu-a">
+                <a href="#">نوار کنج</a>
+                <a href="#">چسب کاشی</a>
+                <a href="#">کفشور</a>
+            </div>
+        </div>
+        
+        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">درباره ما</a>
+        <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">تماس با ما</a>
+        <a href="{% url 'login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">ورود/ ثبت نام</a>
+
+
+        <div class="phone">
+            <i class="fa-solid fa-phone-flip "></i> 0918-843-3252
+        </div>
+    </nav>
+</header>
+
+
+
+
+  <!--//////////////////// Main dynamic content ////////////////-->
+    {% block content %}
+    {% endblock %}
+
+
+  <!-- ////////////////////////////foter////////////////////// -->
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-row">
+
+      <!-- About / Newsletter -->
+      <div class="footer-col about">
+        <h4>درباره ما</h4>
+        <p class="muted">
+          مجموعهٔ ما با بیش از دو دهه تجربه در تولید و عرضهٔ کاشی و سرامیک، کیفیت و طراحی را اولویت خود قرار داده است.
+        </p>
+
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-phone"></i> &nbsp; 084-3336-7077</li>
+          <li><i class="fa-regular fa-envelope"></i> &nbsp; ceramicmazloume@gmail.com</li>
+        </ul>
+
+        <form id="newsletter-form" class="newsletter" action="#" method="post">
+          <input type="email" name="email" placeholder="ایمیل خود را وارد کنید" required>
+          <button type="submit">ارسال</button>
+        </form>
+      </div>
+
+      <!-- Latest Tweets -->
+      <div class="footer-col tweets">
+        <h4>آخرین توییت‌ها</h4>
+        <ul class="tweet-list">
+          <li>
+            <i class="fa-brands fa-twitter"></i>
+            <div class="tweet-text">
+              <p>لینک به مقاله جدید: راهنمای انتخاب کاشی مناسب برای آشپزخانه.</p>
+              <span class="tweet-meta">۲ ساعت پیش</span>
+            </div>
+          </li>
+          <li>
+            <i class="fa-brands fa-twitter"></i>
+            <div class="tweet-text">
+              <p>محصولات جدید وارد شدند — مشاهده مجموعهٔ به‌روز ما.</p>
+              <span class="tweet-meta">۱ روز پیش</span>
+            </div>
+          </li>
+          <li>
+            <i class="fa-brands fa-twitter"></i>
+            <div class="tweet-text">
+              <p>نصب و نکات نگهداری سرامیک‌های مات — بلاگ جدید.</p>
+              <span class="tweet-meta">۳ روز پیش</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Instagram / Gallery -->
+      <div class="footer-col insta">
+        <h4>اینستاگرام</h4>
+        <div class="insta-grid">
+          <a href="#"><img src="https://picsum.photos/120/120?random=21" alt=""></a>
+          <a href="#"><img src="https://picsum.photos/120/120?random=22" alt=""></a>
+          <a href="#"><img src="https://picsum.photos/120/120?random=23" alt=""></a>
+          <a href="#"><img src="https://picsum.photos/120/120?random=24" alt=""></a>
+          <a href="#"><img src="https://picsum.photos/120/120?random=25" alt=""></a>
+          <a href="#"><img src="https://picsum.photos/120/120?random=26" alt=""></a>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="social"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div> <!-- /.footer-row -->
+  </div> <!-- /.footer-inner -->
+
+  <div class="footer-bottom">
+    <div class="container bottom-inner">
+      <nav class="footer-nav">
+        <a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">صفحه اصلی</a>
+        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">درباره ما</a>
+        <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">تماس با ما</a>
+
+      </nav>
+      <div class="copyright">© 2025 تمامی حقوق محفوظ است — <span>مجموعه سرامیک مظلومی</span></div>
+    </div>
+  </div>
+</footer>
+
+
+
+    <script src="{% static 'mainapp/js/app.js' %}?v={{ time }}"></script>
+    {% block footerlink %}
+    {% endblock %}
+</body>
+</html>

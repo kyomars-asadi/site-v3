@@ -1,0 +1,59 @@
+{% extends "mainapp/master.html" %}
+{% block title %}درباره ما{% endblock %}
+{% load static %}
+
+{% block headlink %}
+<link rel="stylesheet" href="{% static 'mainapp/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+  <div class="container">
+    <div class="text">
+      <h5>درباره ما</h5>
+      <h1>{{ about.hero_title }}</h1>
+      <p>{{ about.hero_subtitle }}</p>
+    </div>
+    <div class="image">
+      <img src="{{ about.hero_image.url }}" alt="Interior Design">
+    </div>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="container">
+    <div class="mission-text">
+      <h2>{{ about.mission_title }}</h2>
+      <p>{{ about.mission_text }}</p>
+    </div>
+    <div class="mission-image">
+      <img src="{{ about.mission_image.url }}" alt="Mission">
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="container">
+    <h2>تیم ما</h2>
+    <p class="subtitle">ترکیبی از خلاقیت، تجربه و دقت</p>
+    <div class="team-grid">
+      {% for member in team_members %}
+      <div class="member">
+        <img src="{{ member.image.url }}" alt="{{ member.name }}">
+        <h4>{{ member.name }}</h4>
+        <p>{{ member.role }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>آماده‌ای تا پروژه‌ات را با ما شروع کنی؟</h2>
+    <a href="contact.html" class="cta-btn">تماس با ما</a>
+  </div>
+</section>
+
+{% endblock %}

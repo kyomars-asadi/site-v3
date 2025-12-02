@@ -1,0 +1,68 @@
+{% extends "mainapp/master.html" %}
+
+{% block title %}تماس با ما{% endblock %}
+
+{% load static %}
+
+{% block headlink %}
+<link rel="stylesheet" href="{% static 'mainapp/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+  <div class="contact-container">
+
+    <!-- سمت راست - فرم تماس -->
+    <div class="contact-form">
+      <h2 class="contact-title">در تماس باش</h2>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          {{ form.name.label_tag }}
+          {{ form.name }}
+        </div>
+        <div class="form-group">
+          {{ form.email.label_tag }}
+          {{ form.email }}
+        </div>
+        <div class="form-group">
+          {{ form.message.label_tag }}
+          {{ form.message }}
+        </div>
+        <button type="submit" class="contact-btn">پیام فرستادن</button>
+      </form>
+    </div>
+
+    <!-- سمت چپ - اطلاعات تماس -->
+    <div class="contact-info">
+      <h2>آدرس ما</h2>
+
+      <div class="info-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <strong>آدرس دفتر:</strong>
+          <p>ایلام - خیابان خرمشهر شمالی - نرسیده به پنج راه جهاد</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+          <strong>پست الکترونیک:</strong>
+          <p>ceramicmazloumi@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <strong>تلفن:</strong>
+          <p>084-3336-7066<br>0918-843-3252</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

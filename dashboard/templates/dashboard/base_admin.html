@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>base_admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-primary': '#0f0f23',
+                        'dark-secondary': '#1a1a2e',
+                        'dark-tertiary': '#16213e',
+                        'yellow-primary': '#ffd700',
+                        'yellow-secondary': '#ffed4e',
+                        'yellow-dark': '#b7791f'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .sidebar-item {
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-item:hover {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+            border-right: 3px solid #ffd700;
+        }
+
+        /* Mobile sidebar overlay */
+        .sidebar-overlay {
+            transition: all 0.3s ease;
+        }
+
+        /* Table responsive styles */
+        .table-container {
+            scrollbar-width: thin;
+            scrollbar-color: #ffd700 #1a1a2e;
+        }
+
+        .table-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+    <!-- Mobile Menu Button -->
+    <button class="fixed top-4 right-4 z-50 lg:hidden bg-yellow-primary text-dark-primary p-3 rounded-full shadow-lg"
+        onclick="toggleMobileSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden" id="sidebar-overlay"
+        onclick="toggleMobileSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="fixed right-0 top-0 h-full w-64 bg-dark-secondary shadow-2xl z-50 transform translate-x-full lg:translate-x-0 transition-transform duration-300"
+        id="sidebar">
+        <div class="p-4 lg:p-6 border-b border-yellow-primary/20">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div
+                    class="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-yellow-primary to-yellow-dark rounded-full flex items-center justify-center glow-effect">
+                    <i class="fas fa-crown text-dark-primary text-lg lg:text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-yellow-primary font-bold text-base lg:text-lg">پنل ادمین</h2>
+                    <p class="text-gray-400 text-xs lg:text-sm">مدیریت سیستم</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="mt-6 overflow-y-auto h-[calc(100vh-200px)]">
+            <!-- Dashboard -->
+            <div
+                class="sidebar-item px-4 lg:px-6 py-3 text-yellow-primary bg-yellow-primary/10 border-r-3 border-yellow-primary">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="font-medium text-sm lg:text-base">داشبورد</span>
+                </div>
+            </div>
+
+            <!-- Users Dropdown -->
+            <div class="sidebar-item">
+                <div class="px-4 lg:px-6 py-3 text-gray-300 hover:text-yellow-primary cursor-pointer flex items-center justify-between"
+                    onclick="toggleDropdown('users')">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fas fa-users"></i>
+                        <span class="font-medium text-sm lg:text-base">کاربران</span>
+                    </div>
+                    <i class="fas fa-chevron-down transition-transform duration-300" id="users-arrow"></i>
+                </div>
+                <div class="hidden bg-dark-tertiary" id="users-dropdown">
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">مدیریت
+                        کاربران</a>
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">افزودن
+                        کاربر</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">نقش‌ها</a>
+                </div>
+            </div>
+
+            <!-- Products Dropdown -->
+            <div class="sidebar-item">
+                <div class="px-4 lg:px-6 py-3 text-gray-300 hover:text-yellow-primary cursor-pointer flex items-center justify-between"
+                    onclick="toggleDropdown('products')">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fas fa-box"></i>
+                        <span class="font-medium text-sm lg:text-base">محصولات</span>
+                    </div>
+                    <i class="fas fa-chevron-down transition-transform duration-300" id="products-arrow"></i>
+                </div>
+                <div class="hidden bg-dark-tertiary" id="products-dropdown">
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">لیست
+                        محصولات</a>
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">افزودن
+                        محصول</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">دسته‌بندی</a>
+                </div>
+            </div>
+
+            <!-- Orders Dropdown -->
+            <div class="sidebar-item">
+                <div class="px-4 lg:px-6 py-3 text-gray-300 hover:text-yellow-primary cursor-pointer flex items-center justify-between"
+                    onclick="toggleDropdown('orders')">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="font-medium text-sm lg:text-base">سفارشات</span>
+                    </div>
+                    <i class="fas fa-chevron-down transition-transform duration-300" id="orders-arrow"></i>
+                </div>
+                <div class="hidden bg-dark-tertiary" id="orders-dropdown">
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">سفارشات
+                        جدید</a>
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">تاریخچه
+                        سفارشات</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">گزارشات</a>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="sidebar-item px-4 lg:px-6 py-3 text-gray-300 hover:text-yellow-primary cursor-pointer">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="font-medium text-sm lg:text-base">آمار و تحلیل</span>
+                </div>
+            </div>
+
+            <!-- Finance Dropdown -->
+            <div class="sidebar-item">
+                <div class="px-4 lg:px-6 py-3 text-gray-300 hover:text-yellow-primary cursor-pointer flex items-center justify-between"
+                    onclick="toggleDropdown('finance')">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fas fa-coins"></i>
+                        <span class="font-medium text-sm lg:text-base">مالی</span>
+                    </div>
+                    <i class="fas fa-chevron-down transition-transform duration-300" id="finance-arrow"></i>
+                </div>
+                <div class="hidden bg-dark-tertiary" id="finance-dropdown">
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">گزارش
+                        درآمد</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">تراکنش‌ها</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">صورتحساب</a>
+                </div>
+            </div>
+
+            <!-- Settings Dropdown -->
+            <div class="sidebar-item">
+                <div class="px-4 lg:px-6 py-3 text-gray-300 hover:text-yellow-primary cursor-pointer flex items-center justify-between"
+                    onclick="toggleDropdown('settings')">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fas fa-cog"></i>
+                        <span class="font-medium text-sm lg:text-base">تنظیمات</span>
+                    </div>
+                    <i class="fas fa-chevron-down transition-transform duration-300" id="settings-arrow"></i>
+                </div>
+                <div class="hidden bg-dark-tertiary" id="settings-dropdown">
+                    <a href="#" class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">تنظیمات
+                        عمومی</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">پیکربندی</a>
+                    <a href="#"
+                        class="block px-8 lg:px-12 py-2 text-gray-400 hover:text-yellow-primary text-sm">پشتیبان‌گیری</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="absolute bottom-4 lg:bottom-6 right-4 lg:right-6 left-4 lg:left-6">
+            <div class="bg-dark-tertiary rounded-lg p-3 lg:p-4 border border-yellow-primary/20">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=ffd700&color=0f0f23&bold=true"
+                        class="w-8 h-8 lg:w-10 lg:h-10 rounded-full">
+                    <div>
+                        <p class="text-yellow-primary font-medium text-sm">ادمین سیستم</p>
+                        <p class="text-gray-400 text-xs">آنلاین</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="p-4 lg:p-6 lg:pr-64">
+                <!-- Header -->
+        <header
+            class="bg-dark-secondary/50 backdrop-blur-sm border-b border-yellow-primary/20 p-4 lg:p-6 pt-16 lg:pt-6">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                <div>
+                    <h1 class="text-xl lg:text-2xl font-bold text-yellow-primary">داشبورد مدیریت</h1>
+                    <p class="text-gray-400 text-sm lg:text-base">خوش آمدید به پنل کنترل</p>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="relative">
+                        <button
+                            class="bg-dark-tertiary p-2 lg:p-3 rounded-full text-yellow-primary hover:bg-yellow-primary hover:text-dark-primary transition-all glow-effect">
+                            <i class="fas fa-bell text-sm lg:text-base"></i>
+                        </button>
+                        <span
+                            class="absolute -top-1 -left-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-xs">3</span>
+                    </div>
+                    <button
+                        class="bg-gradient-to-r from-yellow-primary to-yellow-dark text-dark-primary px-4 py-2 lg:px-6 lg:py-2 rounded-full font-medium hover:shadow-lg transition-all text-sm lg:text-base">
+                        پروفایل
+                    </button>
+
+                        <!-- دکمه خروج -->
+                    <a href="{% url 'dashboard:logout' %}" 
+                       class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg shadow flex items-center gap-2 transition">
+                        <i class="fas fa-sign-out-alt"></i>
+                        خروج
+                    </a>
+                </div>
+            </div>
+        </header>
+        {% block content %}
+        
+        {% endblock %}
+    </main>
+
+
+    <script>
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(`${id}-dropdown`);
+            const arrow = document.getElementById(`${id}-arrow`);
+
+            dropdown.classList.toggle('hidden');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function (event) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const menuButton = event.target.closest('button');
+
+            if (window.innerWidth < 1024 && !sidebar.contains(event.target) && !menuButton?.onclick?.toString().includes('toggleMobileSidebar')) {
+                if (!sidebar.classList.contains('translate-x-full')) {
+                    toggleMobileSidebar();
+                }
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function () {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        });
+
+        // Animate cards on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+
+</html>

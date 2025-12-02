@@ -1,0 +1,130 @@
+.contact-section {
+  padding: 100px 0;
+  background-color: #fff;
+  direction: rtl;
+  font-family: "IRANSans", Tahoma, sans-serif;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 80px;
+}
+
+/* فرم تماس */
+.contact-form {
+  flex: 1;
+}
+
+.contact-subtitle {
+  color: #ff6a00;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.contact-subtitle::after {
+  content: "";
+  display: inline-block;
+  width: 50px;
+  height: 1.5px;
+  background-color: #ff6a00;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.contact-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #111;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #222;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #222;
+  padding: 8px 0;
+  font-size: 15px;
+  outline: none;
+  background: transparent;
+  color: #111;
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+.contact-btn {
+  background-color: #ff6a00;
+  color: #fff;
+  padding: 12px 35px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background-color: #e25c00;
+}
+
+/* اطلاعات تماس */
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h2 {
+  font-size: 28px;
+  color: #111;
+  margin-bottom: 40px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.info-item i {
+  font-size: 24px;
+  color: #ff6a00;
+  min-width: 30px;
+}
+
+.info-item strong {
+  display: block;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.info-item p {
+  color: #333;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* واکنش‌گرا */
+@media (max-width: 992px) {
+  .contact-container {
+    flex-direction: column-reverse;
+    gap: 60px;
+  }
+}
